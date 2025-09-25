@@ -1,16 +1,23 @@
-# practicasflutter
+# Proyecto Final Primer Parcial Flutter 🎯
 
-A new Flutter project.
+Este es un proyecto desarrollado en Flutter como práctica final.  
+Incluye un **Hub principal**, un **Índice de prácticas**, un **proyecto modular** con galería, notas, juego par/impar, calculadora, y una sección de **ajustes con cambio de tema**.  
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 📂 Estructura del Proyecto
+- `lib/` → Código principal
+  - `hub.dart` → Página central de navegación
+  - `practicas/` → Contiene las prácticas 1, 2, 4 y 5
+  - `proyecto/` → Módulos del proyecto (galería, notas, juego, IMC, etc.)
+  - `widgets/` → Componentes reutilizables como menú lateral y AppShell
+  - `settings_page.dart` → Página de configuración (tema claro/oscuro)
+- `assets/images/` → Imágenes usadas en la galería
+- `pubspec.yaml` → Dependencias y configuración del proyecto
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🚀 Cómo ejecutar
+1. Clonar este repositorio:
+   ```bash
+   git clone https://github.com/valllgz/flutter_practicas.git
