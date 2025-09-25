@@ -1,118 +1,38 @@
-import 'dart:math';
-import 'package:flutter/material.dart';
+import 'dart:math'; 
+// Importa la librería para generar números aleatorios
 
-// Importa tus prácticas
-import 'practica1.dart';
-import 'practica2.dart';
-import 'practica4.dart';
+import 'package:flutter/material.dart'; 
+// Importa Flutter para widgets y UI
 
-/// ========= Shell reutilizable (AppBar + Drawer) =========
-class AppShell extends StatelessWidget {
-  final String title;
-  final Widget body;
-  const AppShell({super.key, required this.title, required this.body});
+import '../widgets/app_shell.dart'; 
+// Layout base personalizado con AppBar y Drawer/back button
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      drawer: const AppDrawer(),
-      body: body,
-    );
-  }
-}
-
-/// Drawer (menú hamburguesa) visible en TODAS las pantallas
-class AppDrawer extends StatelessWidget {
-  const AppDrawer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Drawer(
-      child: SafeArea(
-        child: ListView(
-          children: [
-            const DrawerHeader(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.menu, size: 48),
-                  SizedBox(height: 8),
-                  Text('Menú de Prácticas', style: TextStyle(fontSize: 18)),
-                ],
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.looks_one),
-              title: const Text('Práctica 1'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (_) => const Practica1()),
-                );
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.looks_two),
-              title: const Text('Práctica 2'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (_) => const Practica2()),
-                );
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.looks_4),
-              title: const Text('Práctica 4 — Formulario'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (_) => const Practica4()),
-                );
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.sports_martial_arts),
-              title: const Text('Práctica 5 — Juego RPS'),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (_) => const Practica5Home()),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// ========= Pantalla principal de la práctica 5 (usa AppShell) =========
+// 📌 Widget principal de la práctica 5 (home del juego)
 class Practica5Home extends StatelessWidget {
   const Practica5Home({super.key});
 
   @override
   Widget build(BuildContext context) {
     return AppShell(
-      title: 'Práctica 5 — Drawer + RPS',
+      title: 'Práctica 5 — Juego Piedra, Papel o Tijera', 
+      // Título en AppBar
+      showBack: true, 
+      // Habilita botón de regresar
       body: const Padding(
-        padding: EdgeInsets.all(16),
-        child: RpsGame(),
+        padding: EdgeInsets.all(16), 
+        // Espaciado de 16 en todos los lados
+        child: RpsGame(), 
+        // Llama al widget principal del juego
       ),
     );
   }
 }
 
 /// --- Juego: Piedra, Papel o Tijera ---
+// Enumeración de las posibles elecciones
 enum RpsChoice { piedra, papel, tijera }
 
+// Widget del juego con estado
 class RpsGame extends StatefulWidget {
   const RpsGame({super.key});
 
@@ -121,28 +41,34 @@ class RpsGame extends StatefulWidget {
 }
 
 class _RpsGameState extends State<RpsGame> {
-  final _rand = Random();
+  final _rand = Random(); 
+  // Generador de números aleatorios para elección de CPU
 
-  int _scoreUser = 0;
-  int _scoreCpu = 0;
+  int _scoreUser = 0; 
+  int _scoreCpu = 0; 
+  // Marcadores de usuario y CPU
 
-  RpsChoice? _user;
-  RpsChoice? _cpu;
-  String _resultado = 'Elige una opción para jugar';
+  RpsChoice? _user; 
+  RpsChoice? _cpu; 
+  String _resultado = 'Elige una opción para jugar'; 
+  // Variables que almacenan elecciones y mensaje del resultado
 
+  // 🔹 Método para jugar una ronda
   void _play(RpsChoice user) {
-    final cpu = RpsChoice.values[_rand.nextInt(3)];
-    final res = _roundResult(user, cpu);
+    final cpu = RpsChoice.values[_rand.nextInt(3)]; 
+    // CPU elige aleatoriamente
+    final res = _roundResult(user, cpu); 
+    // Calcula resultado de la ronda
 
     setState(() {
       _user = user;
       _cpu = cpu;
 
       if (res > 0) {
-        _scoreUser++;
+        _scoreUser++; 
         _resultado = '¡Ganaste! 🎉';
       } else if (res < 0) {
-        _scoreCpu++;
+        _scoreCpu++; 
         _resultado = 'Perdiste 😅';
       } else {
         _resultado = 'Empate 🤝';
@@ -150,6 +76,7 @@ class _RpsGameState extends State<RpsGame> {
     });
   }
 
+  // 🔹 Determina el resultado de la ronda: 1=usuario, -1=CPU, 0=empate
   int _roundResult(RpsChoice u, RpsChoice c) {
     if (u == c) return 0;
     if ((u == RpsChoice.piedra && c == RpsChoice.tijera) ||
@@ -160,6 +87,7 @@ class _RpsGameState extends State<RpsGame> {
     return -1;
   }
 
+  // 🔹 Reinicia el marcador y las elecciones
   void _reset() {
     setState(() {
       _scoreUser = 0;
@@ -170,6 +98,7 @@ class _RpsGameState extends State<RpsGame> {
     });
   }
 
+  // 🔹 Devuelve el icono asociado a cada elección
   IconData _iconFor(RpsChoice c) {
     switch (c) {
       case RpsChoice.piedra:
@@ -181,6 +110,7 @@ class _RpsGameState extends State<RpsGame> {
     }
   }
 
+  // 🔹 Devuelve la etiqueta de cada elección
   String _labelFor(RpsChoice? c) {
     switch (c) {
       case RpsChoice.piedra:
@@ -190,14 +120,17 @@ class _RpsGameState extends State<RpsGame> {
       case RpsChoice.tijera:
         return 'Tijera';
       default:
-        return '—';
+        return '—'; 
+        // Si no hay elección aún
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    // Construye la UI principal del juego
     return Column(
       children: [
+        // Card para mostrar puntajes
         Card(
           child: Padding(
             padding: const EdgeInsets.all(12),
@@ -211,11 +144,13 @@ class _RpsGameState extends State<RpsGame> {
           ),
         ),
         const SizedBox(height: 12),
+        // Texto que muestra resultado de la ronda
         Text(
           _resultado,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
+        // Chips mostrando la elección de usuario y CPU
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -224,6 +159,7 @@ class _RpsGameState extends State<RpsGame> {
           ],
         ),
         const SizedBox(height: 16),
+        // Botones para elegir Piedra, Papel o Tijera
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -246,6 +182,7 @@ class _RpsGameState extends State<RpsGame> {
           ],
         ),
         const Spacer(),
+        // Botón para reiniciar marcador
         Align(
           alignment: Alignment.centerRight,
           child: OutlinedButton.icon(
@@ -259,6 +196,7 @@ class _RpsGameState extends State<RpsGame> {
   }
 }
 
+// 🔹 Widget para mostrar el puntaje de un jugador
 class _ScoreTile extends StatelessWidget {
   final String label;
   final int score;
@@ -268,13 +206,15 @@ class _ScoreTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(label),
-        Text('$score', style: const TextStyle(fontSize: 28)),
+        Text(label), 
+        Text('$score', style: const TextStyle(fontSize: 28)), 
+        // Número del puntaje
       ],
     );
   }
 }
 
+// 🔹 Widget para mostrar la elección como Chip
 class _ChoiceChip extends StatelessWidget {
   final String label;
   final String value;
